@@ -1,0 +1,15 @@
+version,approach,hit_rate_at_10,mrr,mttc,technical_score
+V0,Official baseline,0.125,0.068034,9.81,0.106710
+V1,Stateful BM25 with fixed clarification,0.845,0.523756,4.75,0.704627
+V2,Candidate-aware clarification,0.830,0.519321,4.61,0.698596
+V3,Dense semantic hybrid retrieval,0.720,0.291353,5.45,0.558406
+V4,Controlled forgetting,0.845,0.523875,4.75,0.704662
+V5,User-profile retrieval prior,0.845,0.520137,4.75,0.703541
+V6,Recency-aware retrieval,0.840,0.498300,4.775,0.693990
+V7,Dual-track precision retrieval,0.590,0.435317,6.02,0.525195
+V8,High-information clarification,0.895,0.549143,3.385,0.764543
+V9,Constraint-aware reranking,0.960,0.562488,2.735,0.814046
+V10,Tuned constraint reranking,0.960,0.665365,2.735,0.844909
+V11,Precision candidate rescue,0.960,0.662032,2.740,0.843810
+V14,Rarity-aware constraint reranking,0.965,0.661087,2.725,0.846326
+V15,Adaptive candidate depth,0.965,0.665532,2.730,0.847560

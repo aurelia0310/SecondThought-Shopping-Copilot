@@ -1,0 +1,34 @@
+{
+  "sample_count": 200,
+  "hit_rate_at_10": 0.965,
+  "mrr": 0.665532,
+  "mttc": 2.73,
+  "efficiency": 0.827,
+  "recommended_technical_score": 0.84756,
+  "scenario_metrics": {
+    "boundary": {
+      "sample_count": 10,
+      "hit_rate_at_10": 1.0,
+      "mrr": 0.593611,
+      "mttc": 4.3
+    },
+    "browsing": {
+      "sample_count": 80,
+      "hit_rate_at_10": 0.975,
+      "mrr": 0.707098,
+      "mttc": 2.45
+    },
+    "buying": {
+      "sample_count": 80,
+      "hit_rate_at_10": 0.975,
+      "mrr": 0.618676,
+      "mttc": 2.15
+    },
+    "intent_override": {
+      "sample_count": 30,
+      "hit_rate_at_10": 0.9,
+      "mrr": 0.703611,
+      "mttc": 4.5
+    }
+  }
+}
