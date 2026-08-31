@@ -23,13 +23,9 @@ The official starter baseline achieved a Hit Rate @ 10 of 12.5% and a recommende
 
 Shopping conversations are rarely static.
 
-A user might say:
+A user might say: “I want something formal and black.”
 
-> “I want something formal and black.”
-
-and later decide:
-
-> “Actually, forget formal. I want something casual.”
+and later decide: “Actually, forget formal. I want something casual.”
 
 A simple conversational recommender may continue carrying both preferences forward, which can produce increasingly inconsistent recommendations.
 

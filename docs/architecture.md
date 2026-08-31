@@ -199,7 +199,7 @@ This change improved ranking quality without sacrificing the recall gains from d
 
 The BM25 stage produces a set of relevant candidates.
 
-SecondThought then performs a second ranking stage using explicit constraints revealed during the conversation.
+Second Thought then performs a second ranking stage using explicit constraints revealed during the conversation.
 
 This logic is implemented in:
 
@@ -227,7 +227,7 @@ may appear in very few.
 
 The rarer constraint provides stronger evidence about the intended product.
 
-SecondThought therefore assigns each constraint an IDF-like rarity weight:
+Second Thought therefore assigns each constraint an IDF-like rarity weight:
 
 ```text
 w(c) = 1 + log((N + 1) / (df(c) + 1))
