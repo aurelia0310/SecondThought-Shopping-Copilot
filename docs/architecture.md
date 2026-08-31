@@ -1,6 +1,6 @@
-# SecondThought Architecture
+# Second Thought Architecture
 
-SecondThought is designed around a simple idea:
+Second Thought is designed around a simple idea:
 
 > Shopping preferences are mutable state, not permanent conversation history.
 
@@ -38,7 +38,7 @@ Each stage has a specific responsibility. This keeps the system interpretable an
 
 The Preference Ledger is the internal representation of what the shopper currently wants.
 
-For each conversation, SecondThought tracks:
+For each conversation, Second Thought tracks:
 
 - active search terms,
 - explicit product constraints,
@@ -92,7 +92,7 @@ This prevents outdated preferences from continuing to influence retrieval.
 
 A major challenge in conversational shopping is handling preference changes.
 
-SecondThought detects common override expressions such as:
+Second Thought detects common override expressions such as:
 
 ```text
 actually
@@ -106,7 +106,7 @@ more important
 
 When an intent change is detected, the agent removes preferences that are no longer relevant.
 
-If the user explicitly states what should be removed, SecondThought removes those terms directly.
+If the user explicitly states what should be removed, Second Thought removes those terms directly.
 
 If the user clearly changes direction but does not specify exactly what should be forgotten, the system applies a small amount of decay to older preferences.
 
@@ -122,7 +122,7 @@ becoming:
 Old preference + new preference + more old preferences + more new preferences
 ```
 
-SecondThought instead keeps the state aligned with the shopper's latest intent.
+Second Thought instead keeps the state aligned with the shopper's latest intent.
 
 ---
 
@@ -140,7 +140,7 @@ Example:
 
 This lets the shopper reveal multiple useful constraints in a single turn.
 
-After the broad clarification stage, SecondThought can ask more targeted questions using attributes such as:
+After the broad clarification stage, Second Thought can ask more targeted questions using attributes such as:
 
 ```text
 use_case
@@ -163,7 +163,7 @@ First-stage retrieval is implemented in:
 
 `src/catalog_index.py`
 
-SecondThought uses SQLite FTS5 with BM25 ranking.
+Second Thought uses SQLite FTS5 with BM25 ranking.
 
 The indexed fields include:
 
@@ -229,39 +229,34 @@ The rarer constraint provides stronger evidence about the intended product.
 
 SecondThought therefore assigns each constraint an IDF-like rarity weight:
 
-\[
-w(c) = 1 + \log\left(\frac{N + 1}{df(c) + 1}\right)
-\]
+```text
+w(c) = 1 + log((N + 1) / (df(c) + 1))
+```
 
 where:
 
-- \(N\) is the number of retrieved candidates,
-- \(df(c)\) is the number of candidates meaningfully matching constraint \(c\).
+* `N` is the number of retrieved candidates,
+* `df(c)` is the number of candidates meaningfully matching constraint `c`.
 
 The final product ranking combines:
 
-\[
-\text{Score}(p)
-=
-\frac{1}{\text{BM25 Rank}(p)}
-+
-\lambda
-\sum_c
-\text{Match}(p,c)\cdot w(c)
-\]
+```text
+Score(p) = 1 / BM25Rank(p) + λ × Σ[Match(p,c) × w(c)]
+```
 
 where:
 
-- the first term preserves the original retrieval signal,
-- `Match(p,c)` measures how strongly product \(p\) matches constraint \(c\),
-- \(w(c)\) increases the importance of discriminative constraints,
-- \(\lambda\) controls the influence of explicit requirements.
+* `1 / BM25Rank(p)` preserves the original retrieval signal,
+* `Match(p,c)` measures how strongly product `p` matches constraint `c`,
+* `w(c)` increases the importance of discriminative constraints,
+* `λ` controls the influence of explicit requirements.
 
 The final system uses:
 
 ```text
 λ = 7.5
 ```
+
 
 ---
 
