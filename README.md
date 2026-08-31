@@ -51,7 +51,7 @@ Each shopping session maintains a compact internal state containing:
 - explicit product requirements,
 - preferences that have been revoked,
 - attributes already asked about, and
-- attributes for which the shopper has no preference.
+- attributes for which the shopper has no preference
 
 This gives the agent a structured representation of the shopper's current intent instead of relying only on raw conversation history.
 
@@ -86,7 +86,7 @@ Second Thought uses SQLite FTS5 with BM25 ranking for first-stage product retrie
 The candidate pool changes with the amount of information available:
 
 - early or vague searches retrieve a smaller candidate set for precision,
-- more constrained searches retrieve a larger candidate set for better recall.
+- more constrained searches retrieve a larger candidate set for better recall
 
 This helps avoid introducing unnecessary noise before the shopper has revealed enough information.
 

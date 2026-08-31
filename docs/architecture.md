@@ -1,8 +1,6 @@
 # Second Thought Architecture
 
-Second Thought is designed around a simple idea:
-
-> Shopping preferences are mutable state, not permanent conversation history.
+Second Thought is designed around a simple idea: Shopping preferences are mutable state, not permanent conversation history
 
 The system therefore separates the shopping conversation into distinct stages: preference tracking, intent-change handling, retrieval, ranking, and clarification.
 
@@ -128,9 +126,7 @@ Second Thought instead keeps the state aligned with the shopper's latest intent.
 
 ## 4. High-Information Clarification
 
-The agent does not immediately ask a long sequence of narrow attribute questions.
-
-Early in the conversation, it asks for the one or two requirements that matter most.
+The agent does not immediately ask a long sequence of narrow attribute questions. Early in the conversation, it asks for the one or two requirements that matter most.
 
 Example:
 
@@ -138,9 +134,7 @@ Example:
 "What are the one or two requirements that matter most to you?"
 ```
 
-This lets the shopper reveal multiple useful constraints in a single turn.
-
-After the broad clarification stage, Second Thought can ask more targeted questions using attributes such as:
+This lets the shopper reveal multiple useful constraints in a single turn. After the broad clarification stage, Second Thought can ask more targeted questions using attributes such as:
 
 ```text
 use_case
