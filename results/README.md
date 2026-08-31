@@ -15,3 +15,6 @@ A compact record of the major development experiments and ablations.
 The experiment history is included to show how the final architecture was selected. Several more complex approaches, including dense semantic retrieval, performed worse than the final lightweight retrieval and constraint-ranking pipeline.
 
 The final architecture was therefore chosen based on measured evaluation performance rather than model complexity alone.
+
+---
+

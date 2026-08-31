@@ -126,6 +126,8 @@ Adaptive BM25 Retrieval
 Rarity-Aware Constraint Reranking
     ↓
 Top-K Product Recommendations
+```
+---
 
 ## Results
 
@@ -155,6 +157,8 @@ constraint-aware reranking produced much larger gains.
 A summary of the major experiments is available in:
 
 `results/experiment_summary.csv`
+
+---
 
 ## Key Files
 
@@ -243,3 +247,155 @@ The catalog itself is not committed to the repository.
 Documents the runtime requirements for the final system.
 
 The submitted SecondThought agent uses only Python standard-library modules and does not require a paid API, GPU, external vector database or downloaded machine-learning model.
+
+## Setup and Reproduction
+
+Second Thought was developed and evaluated using Python 3.12. The final agent uses only Python standard-library modules and does not require a paid API, GPU, external vector database, or downloaded machine-learning model.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/<YOUR-USERNAME>/Second Thought-shopping-copilot.git
+cd Second Thought-shopping-copilot
+```
+
+Replace `<YOUR-USERNAME>` with your GitHub username.
+
+### 2. Create a virtual environment
+
+On Windows:
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+On macOS or Linux:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install the project requirements
+
+```bash
+pip install -r requirements.txt
+```
+
+The final agent itself uses only Python standard-library modules, so no additional machine-learning packages are required.
+
+### 4. Add the competition catalog
+
+Place the product catalog supplied for the TikTok TechJam shopping-agent challenge at:
+
+```text
+data/catalog.jsonl
+```
+
+The catalog is not included in this repository. See `data/README.md` for details.
+
+### 5. Run the public evaluator
+
+From the repository root:
+
+```bash
+python -m evaluator.local_evaluator
+```
+
+The submitted agent is implemented in `starter/agent.py`.
+
+Using the 200-session public evaluation set, the final system produced approximately:
+
+| Metric | Result |
+| --- | ---: |
+| Hit Rate @ 10 | 0.965 |
+| MRR | 0.6655 |
+| MTTC | 2.73 |
+| Efficiency | 0.8270 |
+| Recommended Technical Score | 0.8476 |
+
+The complete recorded output is available in `results/final_results.json`.
+
+---
+
+## Limitations
+
+Second Thought performs strongly on the public evaluation set, but the current implementation still has several limitations.
+
+### Lexical rather than deep semantic understanding
+
+The final retrieval system relies primarily on BM25 and explicit text matching. This works particularly well for product catalogs where attributes such as material, style, brand, and features appear directly in the metadata.
+
+However, the system may be less effective when the shopper describes a need using language that is semantically related to, but lexically very different from, the catalog description.
+
+Dense semantic retrieval was tested during development, but the initial implementation reduced public-evaluation performance by introducing semantically similar products that did not satisfy the exact target constraints. It was therefore not used in the final pipeline.
+
+### Intent-change detection is rule-based
+
+Controlled forgetting currently recognises a set of common intent-change expressions such as `"actually"`, `"instead"`, and `"changed my mind"`.
+
+This makes the behaviour transparent and efficient, but more subtle or indirect changes of intent may not always be detected correctly.
+
+### Constraint extraction follows known conversational patterns
+
+Explicit requirements are extracted from the structured responses produced during the challenge conversations.
+
+A production shopping assistant would need more general natural-language extraction capable of identifying constraints from a wider range of user phrasing.
+
+### Public-set optimisation
+
+The architecture was selected using the 200-session public evaluator. Repeated experiments on the same public set can introduce a risk of overfitting, even when individual design choices are logically motivated.
+
+For this reason, development was stopped once improvements became small and the final architecture had stabilised.
+
+---
+
+## What I Would Improve With More Time
+
+Given more development time, I would focus on extending Second Thought without losing the precision of the current lightweight pipeline.
+
+### Gated semantic retrieval
+
+Rather than replacing BM25 with dense retrieval, I would explore a gated hybrid approach in which semantic candidates are introduced only when lexical retrieval appears uncertain.
+
+This could improve recall for paraphrased or conceptual requests while preserving the strong exact-constraint performance of the current system.
+
+### More general preference extraction
+
+The current Preference Ledger could be extended with a lightweight natural-language parser that identifies structured attributes such as:
+
+- product type,
+- material,
+- colour,
+- size,
+- style,
+- price range,
+- intended use, and
+- positive or negative preferences.
+
+This would make the controlled-forgetting mechanism applicable to less structured real-world conversations.
+
+### Confidence-aware questioning
+
+Second Thought currently uses an empirically effective clarification strategy: two high-information questions followed by more specific attribute questions.
+
+A future version could estimate uncertainty across the current candidate set and dynamically ask whichever question is expected to reduce that uncertainty the most.
+
+### Richer preference history
+
+The current system distinguishes active and revoked preferences. A more advanced Preference Ledger could also track confidence, recency, preference strength, and whether a requirement is mandatory or merely desirable.
+
+### Evaluation on unseen and real-user conversations
+
+The most important next step would be testing the system on unseen private sessions and natural conversations with real shoppers to determine how well the approach generalises beyond the public evaluator.
+
+---
+
+## Contribution
+
+Second Thought was developed as a solo submission for TikTok TechJam 2026.
+
+I designed and implemented the conversational state management, controlled-forgetting mechanism, clarification strategy, product retrieval pipeline, rarity-aware constraint ranking, adaptive candidate retrieval, evaluation experiments, and final repository documentation.
+
+The competition's provided starter code, evaluator, and product dataset were used as the foundation for development.
