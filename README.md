@@ -23,9 +23,7 @@ The official starter baseline achieved a Hit Rate @ 10 of 12.5% and a recommende
 
 Shopping conversations are rarely static.
 
-A user might say: “I want something formal and black.”
-
-and later decide: “Actually, forget formal. I want something casual.”
+A user might say: “I want something formal and black” and later decide: “Actually, forget formal. I want something casual.”
 
 A simple conversational recommender may continue carrying both preferences forward, which can produce increasingly inconsistent recommendations.
 
@@ -71,17 +69,13 @@ This is especially useful in intent-override scenarios, where continuing to accu
 
 ### 3. High-Information Clarification
 
-The agent does not immediately ask a long sequence of narrow questions.
+The agent does not immediately ask a long sequence of narrow questions. Early in the conversation, it first asks the shopper for the one or two requirements that matter most.
 
-Early in the conversation, it first asks the shopper for the one or two requirements that matter most.
-
-This lets the shopper reveal multiple important constraints in a single turn and reduces unnecessary back-and-forth.
-
-After that, the agent can fall back to more specific attributes such as material, style, size, budget, or brand.
+This lets the shopper reveal multiple important constraints in a single turn and reduces unnecessary back-and-forth. After that, the agent can fall back to more specific attributes such as material, style, size, budget, or brand.
 
 ### 4. Adaptive Candidate Retrieval
 
-Second Thought uses SQLite FTS5 with BM25 ranking for first-stage product retrieval.
+Second Thought uses SQLite FTS5 with BM25 ranking for first-stage product retrieval
 
 The candidate pool changes with the amount of information available:
 
